@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tekanan Zat Cair — IPA SMP Kelas IX (Fase D • Kurikulum Merdeka)</title>
+    <style>
+        /* =========================================================================
+           1. PALET WARNA FISIKA KELAUTAN & HIDROLIKA MODERN
+              Biru Samudra Tua (#0c4a6e), Cyan/Teal (#0284c7 / #0d9488),
+              Aksen Amber/Emas (#d97706), Latar Terang Bersih (#f8fafc)
+           ========================================================================= */
+        :root {
+            --ocean-950: #082f49;
+            --ocean-900: #0c4a6e;
+            --ocean-800: #075985;
+            --cyan-700: #0369a1;
+            --cyan-600: #0284c7;
+            --cyan-500: #0ea5e9;
+            --cyan-100: #e0f2fe;
+            --cyan-50: #f0f9ff;
+
+            --teal-800: #115e59;
+            --teal-700: #0f766e;
+            --teal-600: #0d9488;
+            --teal-100: #ccfbf1;
+            --teal-50: #f0fdfa;
+
+            --amber-900: #78350f;
+            --amber-700: #b45309;
+            --amber-600: #d97706;
+            --amber-500: #f59e0b;
+            --amber-200: #fde68a;
+            --amber-100: #fef3c7;
+            --amber-50: #fffbeb;
+
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+
+            --white: #ffffff;
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-sm: 0 4px 18px rgba(12, 74, 110, 0.08);
+            --shadow-md: 0 12px 28px rgba(12, 74, 110, 0.16);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--slate-50);
+            background-image:
+                radial-gradient(circle at 8% 4%, rgba(2, 132, 199, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 92% 96%, rgba(13, 148, 136, 0.07) 0%, transparent 45%);
+            color: var(--slate-900);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mono { font-family: var(--font-mono); }
+        .container { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+        /* =========================================================================
+           2. HEADER & NAVIGASI 4 TAB
+           ========================================================================= */
+        header {
+            background: linear-gradient(125deg, var(--ocean-950) 0%, var(--ocean-900) 48%, var(--cyan-600) 82%, var(--teal-600) 100%);
+            color: var(--white);
+            padding: 1.15rem 1rem 0.9rem;
+            box-shadow: 0 4px 22px rgba(8, 47, 73, 0.34);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 0.95rem; }
+
+        .brand-icon {
+            width: 58px; height: 58px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(253, 230, 138, 0.72);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.34);
+            border: 1px solid rgba(253, 230, 138, 0.72);
+            color: #fef3c7;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 0.18rem 0.72rem;
+            border-radius: 999px;
+            margin-bottom: 0.28rem;
+        }
+
+        .header-title { font-size: 1.32rem; font-weight: 800; line-height: 1.25; color: var(--white); }
+        .header-subtitle { font-size: 0.84rem; color: var(--cyan-100); margin-top: 0.12rem; }
+
+        .teacher-box {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            margin-top: 0.4rem;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(186, 230, 253, 0.55);
+            padding: 0.22rem 0.78rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: var(--cyan-50);
+        }
+        .teacher-box strong { color: #fde68a; font-weight: 800; }
+
+        .btn-print {
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--white);
+            border: 1.5px solid rgba(255, 255, 255, 0.48);
+            padding: 0.62rem 1.15rem;
+            border-radius: 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            transition: all 0.2s;
+        }
+        .btn-print:hover { background: var(--amber-600); border-color: var(--amber-600); }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.48rem;
+            background: rgba(8, 47, 73, 0.5);
+            padding: 0.38rem;
+            border-radius: 14px;
+            border: 1px solid rgba(253, 230, 138, 0.25);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--cyan-100);
+            padding: 0.66rem 0.65rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+            text-align: center;
+        }
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.14); color: var(--white); }
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--ocean-900);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+        }
+
+        /* =========================================================================
+           3. KOMPONEN UMUM, ACCORDION, PANEL & TABEL
+           ========================================================================= */
+        main { flex: 1; padding: 1.65rem 1rem 3rem; }
+        .tab-panel { display: none; animation: fadeIn 0.28s ease; }
+        .tab-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.55rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--slate-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 0.24rem 0.75rem; border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+        .pill-cyan { background: var(--cyan-100); color: var(--ocean-900); border: 1px solid #bae6fd; }
+        .pill-teal { background: var(--teal-100); color: var(--teal-800); border: 1px solid #99f6e4; }
+        .pill-amber { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); }
+
+        h2 { font-size: 1.32rem; font-weight: 800; color: var(--ocean-950); margin-bottom: 0.4rem; }
+        h3 { font-size: 1.02rem; font-weight: 700; color: var(--ocean-950); margin-bottom: 0.3rem; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+
+        .info-panel-cyan {
+            background: var(--cyan-50);
+            border: 1.5px solid #bae6fd;
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--slate-900);
+        }
+        .info-panel-teal {
+            background: var(--teal-50);
+            border: 1.5px solid #99f6e4;
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--teal-800);
+        }
+        .info-panel-amber {
+            background: var(--amber-50);
+            border: 1.5px solid var(--amber-200);
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--amber-900);
+        }
+        .info-panel-dark {
+            background: var(--slate-900); color: #f8fafc;
+            border-radius: 13px; padding: 1.05rem 1.2rem;
+            border-left: 4px solid var(--amber-500);
+        }
+        .info-panel-dark .panel-head { font-size: 0.92rem; font-weight: 800; color: #fde68a; margin-bottom: 0.45rem; }
+
+        .info-panel-cyan ul, .info-panel-teal ul, .info-panel-amber ul { padding-left: 1.15rem; margin-top: 0.3rem; }
+        .info-panel-cyan li, .info-panel-teal li, .info-panel-amber li { margin-bottom: 0.32rem; }
+
+        .formula-banner {
+            background: linear-gradient(90deg, var(--ocean-950), var(--cyan-600));
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 0.95rem 1.25rem;
+            text-align: center;
+            font-size: 1.14rem;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+            border: 1.5px solid #7dd3fc;
+            font-family: var(--font-mono);
+        }
+        .formula-banner span.sub-f {
+            display: block; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; color: #fde68a; margin-top: 0.25rem;
+        }
+
+        /* Accordion */
+        .accordion-list { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1rem; }
+        .acc-item {
+            border: 1.5px solid var(--slate-300); border-radius: 15px;
+            background: var(--slate-50); overflow: hidden; transition: all 0.2s ease;
+        }
+        .acc-item.open { border-color: var(--cyan-600); background: var(--white); box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1); }
+        .acc-header {
+            width: 100%; background: transparent; border: none;
+            padding: 1.02rem 1.25rem; display: flex; justify-content: space-between;
+            align-items: center; gap: 1rem; cursor: pointer; text-align: left;
+        }
+        .acc-header:hover { background: var(--cyan-50); }
+        .acc-title-wrap { display: flex; align-items: center; gap: 0.85rem; }
+        .acc-svg-box {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--ocean-950), var(--ocean-800), var(--teal-600));
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .acc-tag {
+            background: var(--amber-50); border: 1px solid var(--amber-200);
+            color: var(--amber-900); font-weight: 800; font-size: 0.74rem;
+            padding: 0.22rem 0.7rem; border-radius: 8px; white-space: nowrap;
+        }
+        .acc-body { display: none; padding: 1.2rem 1.3rem 1.35rem; border-top: 1px solid var(--slate-200); background: var(--white); }
+        .acc-item.open .acc-body { display: block; animation: fadeIn 0.25s ease; }
+
+        /* Tabel */
+        .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--slate-300); margin-top: 0.5rem; }
+        table.sci-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: var(--white); }
+        table.sci-table th { background: var(--ocean-900); color: var(--white); text-align: left; padding: 0.68rem 0.85rem; font-weight: 800; }
+        table.sci-table td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+        table.sci-table tr:nth-child(even) td { background: var(--slate-50); }
+
+        .tab-nav-footer {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; margin-top: 1.45rem; padding-top: 1.1rem; border-top: 1.5px dashed var(--slate-300);
+        }
+        .btn-nav-step {
+            background: var(--cyan-50); color: var(--ocean-900);
+            border: 1.5px solid #bae6fd; padding: 0.65rem 1.15rem;
+            border-radius: 11px; font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: all 0.18s;
+        }
+        .btn-nav-step:hover { background: var(--cyan-600); color: var(--white); }
+        .btn-nav-step.next {
+            background: linear-gradient(90deg, var(--ocean-900), var(--cyan-600));
+            color: var(--white); border: none; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.24);
+        }
+
+        /* =========================================================================
+           4. TAB 2: LAB VIRTUAL (MODE A HIDROSTATIS, MODE B PASCAL, KLASIFIKASI 8)
+           ========================================================================= */
+        .lab-panel {
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 55%, #f0fdfa 100%);
+            border: 2px solid #bae6fd;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.65rem;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            gap: 0.4rem;
+            background: var(--slate-200);
+            padding: 0.3rem;
+            border-radius: 11px;
+            margin: 0.75rem 0 0.2rem;
+        }
+        .mode-btn {
+            border: none;
+            background: transparent;
+            color: var(--slate-700);
+            padding: 0.48rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .mode-btn.active {
+            background: var(--ocean-900);
+            color: #fde68a;
+            box-shadow: 0 2px 8px rgba(12, 74, 110, 0.25);
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1.18fr 1fr;
+            gap: 1.25rem;
+            align-items: stretch;
+            margin-top: 1rem;
+        }
+
+        .lab-stage {
+            background: var(--slate-900);
+            border-radius: 16px;
+            padding: 1rem;
+            border: 1.5px solid var(--cyan-600);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lab-controls {
+            background: var(--white);
+            border: 1.5px solid var(--slate-300);
+            border-radius: 16px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .ctrl-group label {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.82rem; font-weight: 800; color: var(--ocean-950); margin-bottom: 0.28rem;
+        }
+        .ctrl-group input[type="range"] { width: 100%; accent-color: var(--cyan-600); cursor: pointer; }
+        .ctrl-group select {
+            width: 100%; padding: 0.5rem 0.75rem; border-radius: 9px;
+            border: 1.5px solid #bae6fd; font-size: 0.86rem; font-weight: 700; color: var(--ocean-950); background: var(--cyan-50);
+        }
+
+        .readout-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+        .readout-card {
+            background: var(--slate-50); border: 1px solid var(--slate-200);
+            border-radius: 10px; padding: 0.58rem 0.78rem;
+        }
+        .readout-lbl { font-size: 0.72rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; }
+        .readout-val { font-size: 0.96rem; font-weight: 900; color: var(--ocean-900); font-family: var(--font-mono); }
+
+        .output-box {
+            background: var(--cyan-50); border: 1.5px solid #bae6fd;
+            border-radius: 12px; padding: 0.85rem 1rem;
+        }
+        .rate-display { font-size: 1.48rem; font-weight: 900; color: var(--ocean-900); font-family: var(--font-mono); line-height: 1.2; }
+
+        /* Simulator 2: Tantangan Klasifikasi 8 Kasus */
+        .challenge-header {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; background: var(--white); border: 1.5px solid var(--amber-200);
+            border-radius: 12px; padding: 0.85rem 1.1rem; margin: 0.9rem 0 1rem;
+        }
+        .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.95rem; }
+        .case-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 14px; padding: 1rem 1.1rem;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
+        }
+        .case-card.ok { border-color: var(--success); background: var(--success-bg); }
+        .case-card.bad { border-color: var(--danger); background: var(--danger-bg); }
+
+        .cls-btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+        .cls-btn {
+            background: var(--slate-50); border: 1.5px solid var(--slate-300);
+            color: var(--slate-900); padding: 0.4rem 0.35rem; border-radius: 8px;
+            font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: all 0.15s; text-align: center;
+        }
+        .cls-btn:hover:not(:disabled) { background: var(--cyan-50); border-color: var(--cyan-600); }
+        .cls-btn.picked-ok { background: var(--success); border-color: var(--success); color: var(--white); }
+        .cls-btn.picked-bad { background: var(--danger); border-color: var(--danger); color: var(--white); }
+
+        /* =========================================================================
+           5. TAB 3: CONTOH SOAL & PEMBAHASAN (5 SOAL HOTS)
+           ========================================================================= */
+        .ex-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 16px; padding: 1.35rem; margin-bottom: 1.2rem;
+        }
+        .ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; }
+        .ex-num { background: var(--ocean-900); color: #fde68a; font-size: 0.78rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 8px; }
+        .ex-topic { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 8px; }
+        .ex-q-text { font-size: 0.94rem; font-weight: 600; color: var(--slate-900); margin-bottom: 0.9rem; white-space: pre-line; }
+
+        .btn-sol {
+            background: var(--ocean-800); color: var(--white); border: none;
+            padding: 0.54rem 1rem; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+        }
+        .btn-sol:hover { background: var(--amber-600); }
+
+        .ex-sol-box {
+            display: none; margin-top: 0.95rem;
+            background: var(--cyan-50); border-left: 4px solid var(--cyan-600);
+            border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; font-size: 0.87rem;
+        }
+        .ex-sol-box.open { display: block; animation: fadeIn 0.28s ease; }
+        .sol-step { padding-bottom: 0.52rem; margin-bottom: 0.52rem; border-bottom: 1px solid #bae6fd; white-space: pre-line; }
+        .sol-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .sol-lbl { font-weight: 800; color: var(--ocean-900); margin-right: 0.35rem; }
+        .final-ans-pill {
+            display: inline-block; background: var(--white); border: 1.5px solid var(--cyan-600);
+            color: var(--ocean-950); padding: 0.3rem 0.75rem; border-radius: 8px; font-weight: 800; margin-top: 0.25rem;
+        }
+
+        /* =========================================================================
+           6. TAB 4: LATIHAN SOAL EVALUASI (15 BUTIR)
+           ========================================================================= */
+        .student-bar {
+            display: grid; grid-template-columns: 1.4fr 1fr 0.75fr auto;
+            gap: 0.85rem; align-items: end;
+            background: var(--cyan-50); border: 1px solid #bae6fd;
+            padding: 1rem; border-radius: 14px; margin-bottom: 1rem;
+        }
+        .field-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ocean-900); margin-bottom: 0.3rem; }
+        .field-group input, .field-group select {
+            width: 100%; padding: 0.55rem 0.82rem; border-radius: 9px;
+            border: 1px solid #bae6fd; font-size: 0.9rem; background: var(--white); color: var(--slate-900);
+        }
+        .progress-badge {
+            background: var(--white); border: 1.5px solid var(--cyan-600);
+            padding: 0.55rem 1rem; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+            color: var(--ocean-900); text-align: center; white-space: nowrap;
+        }
+
+        .q-jump-bar {
+            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.55rem;
+            margin-bottom: 1.2rem; padding: 0.8rem; background: var(--slate-100);
+            border-radius: 12px; border: 1px solid var(--slate-200); align-items: center;
+        }
+        .q-dots-wrap { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+        .q-dot {
+            width: 34px; height: 32px; border-radius: 8px;
+            border: 1.5px solid var(--slate-300); background: var(--white);
+            color: var(--slate-700); font-weight: 800; font-size: 0.78rem; cursor: pointer;
+        }
+        .q-dot.answered { background: var(--cyan-100); border-color: var(--cyan-600); color: var(--ocean-900); }
+        .q-dot.ok { background: var(--success); border-color: var(--success); color: var(--white); }
+        .q-dot.bad { background: var(--danger); border-color: var(--danger); color: var(--white); }
+
+        .btn-shuffle {
+            background: var(--amber-50); border: 1.5px solid var(--amber-200);
+            color: var(--amber-900); padding: 0.45rem 0.85rem; border-radius: 9px;
+            font-size: 0.78rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-shuffle:hover { background: var(--amber-600); color: var(--white); }
+
+        .quiz-card {
+            background: var(--white); border: 1.5px solid var(--slate-200);
+            border-radius: 16px; padding: 1.3rem; margin-bottom: 1.1rem; scroll-margin-top: 150px;
+        }
+        .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+        .quiz-num-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.85rem; color: var(--ocean-900); }
+        .quiz-num-label span {
+            width: 30px; height: 30px; border-radius: 8px;
+            background: var(--cyan-50); border: 1px solid #bae6fd;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .quiz-q { font-weight: 700; font-size: 0.93rem; color: var(--slate-900); margin-bottom: 0.8rem; white-space: pre-line; }
+        .quiz-svg-wrap { background: var(--slate-900); border-radius: 12px; padding: 0.6rem; margin-bottom: 0.85rem; text-align: center; }
+
+        .opts-col { display: flex; flex-direction: column; gap: 0.5rem; }
+        .opt-btn {
+            width: 100%; text-align: left; background: var(--slate-50);
+            border: 1.5px solid var(--slate-300); border-radius: 11px;
+            padding: 0.66rem 0.92rem; font-size: 0.87rem; color: var(--slate-700);
+            cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.7rem;
+        }
+        .opt-btn:hover:not(:disabled) { background: var(--cyan-50); border-color: var(--cyan-600); }
+        .opt-btn.selected { background: var(--cyan-50); border-color: var(--cyan-600); color: var(--slate-900); font-weight: 700; }
+        .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: #064e3b; font-weight: 700; }
+        .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; font-weight: 700; }
+
+        .opt-left { display: flex; align-items: center; gap: 0.6rem; }
+        .opt-letter {
+            width: 26px; height: 26px; border-radius: 7px;
+            background: var(--white); border: 1px solid #94a3b8;
+            font-size: 0.78rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .opt-btn.selected .opt-letter { background: var(--ocean-900); color: #fde68a; border-color: var(--ocean-900); }
+        .opt-btn.correct .opt-letter { background: var(--success); color: var(--white); border-color: var(--success); }
+        .opt-btn.wrong .opt-letter { background: var(--danger); color: var(--white); border-color: var(--danger); }
+
+        .quiz-exp {
+            margin-top: 0.85rem; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.84rem;
+            background: var(--amber-50); border: 1px solid var(--amber-200); color: var(--amber-900);
+        }
+        .quiz-exp.is-ok { background: var(--success-bg); border-color: var(--success-border); color: #064e3b; }
+
+        .result-banner {
+            display: none;
+            background: linear-gradient(125deg, var(--ocean-950) 0%, var(--ocean-900) 54%, var(--teal-600) 100%);
+            color: var(--white); border-radius: 18px; padding: 1.7rem; margin-bottom: 1.4rem; box-shadow: var(--shadow-md);
+        }
+        .result-banner.show { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem; animation: fadeIn 0.35s ease; }
+        .score-card { background: var(--white); color: var(--ocean-900); padding: 1rem 1.75rem; border-radius: 16px; text-align: center; }
+        .score-card .big-score { font-size: 2.7rem; font-weight: 900; line-height: 1.1; display: block; font-family: var(--font-mono); }
+
+        .quiz-footer-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+        .btn-submit-eval {
+            background: linear-gradient(90deg, var(--ocean-900), var(--cyan-600));
+            color: var(--white); border: none; padding: 0.85rem 1.45rem;
+            border-radius: 12px; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-reset-eval {
+            background: var(--slate-200); color: var(--slate-900); border: none;
+            padding: 0.85rem 1.2rem; border-radius: 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+        }
+
+        footer {
+            background: var(--white); border-top: 1px solid var(--slate-200);
+            padding: 1.2rem 1rem; text-align: center; font-size: 0.82rem; color: var(--slate-500);
+        }
+
+        @media (max-width: 960px) {
+            .grid-2, .lab-grid, .case-grid { grid-template-columns: 1fr; }
+            .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+            .student-bar { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            header, .nav-tabs, .btn-print, .quiz-footer-btns, .lab-panel, .q-jump-bar, .tab-nav-footer, footer { display: none !important; }
+            .tab-panel, .acc-body, .ex-sol-box { display: block !important; }
+            body { background: #ffffff !important; }
+            .card, .quiz-card, .ex-card, .acc-item { box-shadow: none !important; border: 1px solid #94a3b8 !important; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <div class="brand-icon" aria-hidden="true">
+                        <!-- Ikon SVG Gelombang Air & Tetesan Fluida -->
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="rgba(14,165,233,0.35)" stroke="#bae6fd"></path>
+                            <path d="M7.5 14.5c1.5 1 3 1 4.5 0s3-1 4.5 0" stroke="#fde68a" stroke-width="2"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="header-badge">IPA SMP Kelas IX &bull; Fase D &bull; Kurikulum Merdeka</span>
+                        <h1 class="header-title">Tekanan Zat Cair &mdash; IPA SMP Kelas IX (Fase D &bull; Kurikulum Merdeka)</h1>
+                        <p class="header-subtitle">Hidrostatis, Pipa U, Hukum Pascal, Hukum Archimedes, Lab Virtual Interaktif, 5 Contoh HOTS &amp; Evaluasi 15 Butir</p>
+                        <div class="teacher-box">
+                            <span>Disusun oleh: <strong>Ibu Iin Indriyati (Guru IPA SMP)</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-print" onclick="window.print()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+
+            <nav class="nav-tabs" role="tablist">
+                <button class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">🌊 1. Materi &amp; Konsep Inti</button>
+                <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">🔬 2. Lab Virtual Zat Cair</button>
+                <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">💡 3. Contoh Soal &amp; Pembahasan (5)</button>
+                <button class="tab-btn" id="tab-btn-4" onclick="switchTab(4)">🏆 4. Latihan Soal Evaluasi (15)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- TAB 1: MATERI & KONSEP INTI -->
+        <section id="panel-1" class="tab-panel active">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+                    <div>
+                        <span class="pill pill-cyan">Peta Konsep Fluida Statis &bull; Kelas IX</span>
+                        <h2>Lima Konsep Inti Tekanan Zat Cair</h2>
+                        <p style="font-size:0.9rem; color:var(--slate-500);">Klik setiap kartu accordion untuk membuka atau menutup penjelasan, diagram SVG inline, dan tabel konversi.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-acc" onclick="toggleAllAcc()">Buka Semua Kartu Materi</button>
+                </div>
+
+                <div class="accordion-list" id="accordion-container"></div>
+
+                <div class="tab-nav-footer">
+                    <span style="font-size:0.82rem; color:var(--slate-500);">Lanjutkan ke Lab Virtual untuk simulasi Hidrostatis &amp; Dongkrak Hidrolik Pascal!</span>
+                    <button class="btn-nav-step next" onclick="switchTab(2)">Lanjut &rarr; Lab Virtual Zat Cair</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LAB VIRTUAL TEKANAN ZAT CAIR -->
+        <section id="panel-2" class="tab-panel">
+
+            <!-- SIMULATOR 1: LABORATORIUM HIDROSTATIS & DONGKRAK HIDROLIK PASCAL -->
+            <div class="lab-panel">
+                <span class="pill pill-cyan">Simulator 1 &bull; Laboratorium Fluida Statis</span>
+                <h2>Laboratorium Tekanan Hidrostatis &amp; Dongkrak Hidrolik Pascal</h2>
+                <div class="mode-switch">
+                    <button class="mode-btn active" id="mode-btn-a" onclick="switchLabMode('A')">Mode A: Tekanan Hidrostatis</button>
+                    <button class="mode-btn" id="mode-btn-b" onclick="switchLabMode('B')">Mode B: Dongkrak Hidrolik Pascal</button>
+                </div>
+
+                <!-- MODE A: HIDROSTATIS -->
+                <div id="lab-mode-a" class="lab-grid">
+                    <div class="lab-stage">
+                        <svg id="hydro-svg" viewBox="0 0 440 270" width="100%" height="260"></svg>
+                    </div>
+                    <div class="lab-controls">
+                        <div class="ctrl-group">
+                            <label for="sel-fluid"><span>Pilih Jenis Zat Cair (&rho;)</span></label>
+                            <select id="sel-fluid" onchange="updateHydroLab()">
+                                <option value="1000" data-color="#0284c7" data-name="Air Murni">Air Murni (1.000 kg/m³)</option>
+                                <option value="800" data-color="#eab308" data-name="Minyak Goreng">Minyak Goreng (800 kg/m³)</option>
+                                <option value="1030" data-color="#0369a1" data-name="Air Laut">Air Laut (1.030 kg/m³)</option>
+                                <option value="1200" data-color="#0d9488" data-name="Air Garam Pekat">Air Garam Pekat (1.200 kg/m³)</option>
+                                <option value="1260" data-color="#7c3aed" data-name="Gliserin">Gliserin (1.260 kg/m³)</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Kedalaman Sensor (h)</span><span class="mono" id="lbl-h">2,0 m</span></label>
+                            <input type="range" id="rng-h" min="0.1" max="5.0" step="0.1" value="2.0" oninput="updateHydroLab()">
+                        </div>
+                        <div class="readout-grid">
+                            <div class="readout-card">
+                                <div class="readout-lbl">Massa Jenis (&rho;)</div>
+                                <div class="readout-val" id="ro-rho">1.000 kg/m³</div>
+                            </div>
+                            <div class="readout-card">
+                                <div class="readout-lbl">P_0 (Atmosfer)</div>
+                                <div class="readout-val" style="font-size:0.86rem;">101.000 Pa</div>
+                            </div>
+                        </div>
+                        <div class="output-box">
+                            <span style="font-size:0.74rem; font-weight:800; color:var(--slate-500); text-transform:uppercase;">Tekanan Hidrostatis (P_h = &rho;&middot;g&middot;h)</span>
+                            <div class="rate-display" id="ro-ph">20.000 Pa <span style="font-size:0.9rem; color:var(--slate-500);">(20,0 kPa)</span></div>
+                            <p style="font-size:0.82rem; font-weight:700; color:var(--teal-800); margin-top:0.3rem;" id="ro-ptotal">P_total = P_0 + P_h = 121.000 Pa (121,0 kPa)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODE B: DONGKRAK HIDROLIK PASCAL -->
+                <div id="lab-mode-b" class="lab-grid" style="display:none;">
+                    <div class="lab-stage">
+                        <svg id="pascal-svg" viewBox="0 0 440 270" width="100%" height="260"></svg>
+                    </div>
+                    <div class="lab-controls">
+                        <div class="ctrl-group">
+                            <label><span>Gaya Kecil (F₁)</span><span class="mono" id="lbl-f1">50 N</span></label>
+                            <input type="range" id="rng-f1" min="10" max="200" step="5" value="50" oninput="updatePascalLab()">
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Luas Penampang Kecil (A₁)</span><span class="mono" id="lbl-a1">10 cm²</span></label>
+                            <input type="range" id="rng-a1" min="5" max="50" step="1" value="10" oninput="updatePascalLab()">
+                        </div>
+                        <div class="ctrl-group">
+                            <label><span>Luas Penampang Besar (A₂)</span><span class="mono" id="lbl-a2">200 cm²</span></label>
+                            <input type="range" id="rng-a2" min="50" max="500" step="10" value="200" oninput="updatePascalLab()">
+                        </div>
+                        <div class="readout-grid">
+                            <div class="readout-card">
+                                <div class="readout-lbl">Keuntungan Mekanis (KM)</div>
+                                <div class="readout-val" id="ro-km">20&times;</div>
+                            </div>
+                            <div class="readout-card">
+                                <div class="readout-lbl">Tekanan Fluida (P)</div>
+                                <div class="readout-val" id="ro-pfluid" style="font-size:0.86rem;">50.000 Pa</div>
+                            </div>
+                        </div>
+                        <div class="output-box">
+                            <span style="font-size:0.74rem; font-weight:800; color:var(--slate-500); text-transform:uppercase;">Gaya Angkat Besar (F₂)</span>
+                            <div class="rate-display" id="ro-f2">1.000 N</div>
+                            <p style="font-size:0.8rem; color:var(--slate-700); margin-top:0.2rem;">Rumus: <strong>F₂ = F₁ &times; (A₂ / A₁)</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATOR 2: TANTANGAN KLASIFIKASI 8 KASUS -->
+            <div class="lab-panel" style="background:linear-gradient(135deg,#fffbeb 0%,#ffffff 55%,#f0f9ff 100%); border-color:var(--amber-200);">
+                <span class="pill pill-amber">Simulator 2 &bull; Mini-Kuis 8 Kasus Kontekstual</span>
+                <h2>Tantangan Klasifikasi: Hidrostatis vs Hukum Pascal vs Archimedes</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500);">Tentukan prinsip fisika yang paling tepat mendasari setiap peristiwa atau alat berikut ini.</p>
+
+                <div class="challenge-header">
+                    <div style="font-size:0.88rem; font-weight:800; color:var(--ocean-950);">
+                        Skor Anda: <span class="mono" style="font-size:1.05rem; color:var(--cyan-700);" id="cls-score-lbl">0 / 8 benar</span>
+                        <span style="font-weight:600; color:var(--slate-500); margin-left:0.5rem;" id="cls-done-lbl">(Terjawab: 0 dari 8)</span>
+                    </div>
+                    <button class="btn-reset-eval" style="padding:0.42rem 0.9rem; font-size:0.8rem;" onclick="resetClsGame()">🔄 Ulangi Tantangan</button>
+                </div>
+
+                <div class="case-grid" id="cls-game-grid"></div>
+            </div>
+
+            <div class="tab-nav-footer">
+                <button class="btn-nav-step" onclick="switchTab(1)">&larr; Kembali ke Tab 1: Materi</button>
+                <button class="btn-nav-step next" onclick="switchTab(3)">Lanjut &rarr; Contoh Soal &amp; Pembahasan (5)</button>
+            </div>
+        </section>
+
+        <!-- TAB 3: CONTOH SOAL & PEMBAHASAN (5 SOAL HOTS) -->
+        <section id="panel-3" class="tab-panel">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1.1rem;">
+                    <div>
+                        <span class="pill pill-amber">Pembahasan Terstruktur Setara Asesmen Sumatif Kelas IX</span>
+                        <h2>Contoh Soal &amp; Pembahasan (5 Soal Uraian / HOTS)</h2>
+                        <p style="font-size:0.88rem; color:var(--slate-500);">Klik <strong>"Tampilkan Pembahasan"</strong> untuk membaca alur lengkap: <em>Diketahui, Ditanya, Rumus/Konsep, Langkah Penyelesaian, dan Kesimpulan Jawaban</em>.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-ex" onclick="toggleAllExamples()">Buka Semua Pembahasan</button>
+                </div>
+
+                <div id="examples-container"></div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(2)">&larr; Kembali ke Tab 2: Lab Virtual</button>
+                    <button class="btn-nav-step next" onclick="switchTab(4)">Lanjut &rarr; Latihan Soal Evaluasi (15)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: LATIHAN SOAL EVALUASI (15 BUTIR) -->
+        <section id="panel-4" class="tab-panel">
+            <div class="card">
+                <span class="pill pill-cyan">Evaluasi Mandiri IPA Kelas IX &bull; 15 Butir Pilihan Ganda (A&ndash;D)</span>
+                <h2>Latihan Soal Evaluasi &mdash; Tekanan Zat Cair (15 Butir)</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500); margin-bottom:1rem;">Lengkapi identitasmu, kerjakan seluruh 15 soal pilihan ganda (A&ndash;D), lalu tekan <strong>"Kumpulkan &amp; Nilai"</strong>.</p>
+
+                <div class="student-bar">
+                    <div class="field-group">
+                        <label for="siswa-nama">Nama Lengkap Siswa:</label>
+                        <input type="text" id="siswa-nama" placeholder="Ketik nama lengkapmu...">
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-kelas">Kelas:</label>
+                        <select id="siswa-kelas">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="IX-A">IX-A</option><option value="IX-B">IX-B</option>
+                            <option value="IX-C">IX-C</option><option value="IX-D">IX-D</option>
+                            <option value="IX-E">IX-E</option><option value="IX-F">IX-F</option>
+                            <option value="IX-G">IX-G</option><option value="IX-H">IX-H</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-absen">Nomor Absen:</label>
+                        <input type="text" id="siswa-absen" placeholder="Contoh: 14">
+                    </div>
+                    <div class="progress-badge">
+                        Terjawab: <span id="quiz-progress-lbl" class="mono">0 / 15</span>
+                    </div>
+                </div>
+
+                <div class="q-jump-bar" id="q-jump-bar"></div>
+
+                <div class="result-banner" id="result-banner">
+                    <div>
+                        <span style="display:inline-block; background:rgba(217,119,6,0.3); border:1px solid rgba(253,230,138,0.5); padding:0.14rem 0.68rem; border-radius:999px; font-size:0.72rem; font-weight:800; color:#fef3c7;">Rekap Evaluasi Tekanan Zat Cair &bull; Ibu Iin Indriyati</span>
+                        <h2 style="color:#ffffff; margin-top:0.35rem;" id="result-predikat">Predikat: Sangat Baik</h2>
+                        <p style="font-size:0.9rem; color:#e0f2fe;" id="result-student">Siswa: -</p>
+                        <p style="font-size:0.86rem; color:#fde68a; margin-top:0.3rem;" id="result-stats">Benar: 0 | Salah: 0 | Kosong: 0</p>
+                    </div>
+                    <div class="score-card">
+                        <span style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase;">Nilai Akhir</span>
+                        <span class="big-score" id="result-score">0</span>
+                        <span style="font-size:0.75rem; font-weight:700; color:#475569;">Skala 0 &ndash; 100</span>
+                    </div>
+                </div>
+
+                <div id="quiz-list-container"></div>
+
+                <div class="quiz-footer-btns">
+                    <button class="btn-reset-eval" onclick="resetQuiz(false)">🔄 Reset Kuis</button>
+                    <button class="btn-submit-eval" id="btn-submit-eval" onclick="gradeQuiz()">🎯 Kumpulkan &amp; Nilai</button>
+                </div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(3)">&larr; Kembali ke Tab 3: Contoh Soal</button>
+                    <button class="btn-nav-step next" onclick="switchTab(1)">🏠 Kembali ke Tab 1: Materi</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Tekanan Zat Cair &mdash; IPA SMP Kelas IX (Fase D &bull; Kurikulum Merdeka)</strong> &bull; Disusun oleh: <strong>Ibu Iin Indriyati (Guru IPA SMP)</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. NAVIGASI TAB
+           ========================================================================= */
+        function switchTab(idx) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`panel-${i}`).classList.remove('active');
+                document.getElementById(`tab-btn-${i}`).classList.remove('active');
+            }
+            document.getElementById(`panel-${idx}`).classList.add('active');
+            document.getElementById(`tab-btn-${idx}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================================
+           2. TAB 1 - 5 KARTU ACCORDION MATERI + ILUSTRASI SVG
+           ========================================================================= */
+        const accordionTopics = [
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+                title: "1. Tekanan Hidrostatis (P_h = ρ · g · h) & Faktor yang Memengaruhinya",
+                subtitle: "Tabel simbol/satuan SI, tekanan mutlak (P_total), dan SVG tabung berlubang 3 kedalaman",
+                tag: "Hidrostatis",
+                html: `
+                    <div class="formula-banner">
+                        P_h = &rho; &middot; g &middot; h &nbsp;&nbsp;|&nbsp;&nbsp; P_total = P_0 + &rho; &middot; g &middot; h
+                        <span class="sub-f">P_0 = tekanan udara luar (1,01 &times; 10⁵ Pa = 101.000 Pa) &bull; h diukur dari PERMUKAAN zat cair!</span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="info-panel-dark">
+                            <div class="panel-head">SVG Tabung Berlubang 3 Kedalaman</div>
+                            <svg viewBox="0 0 320 155" width="100%" height="145">
+                                <rect x="40" y="15" width="90" height="125" fill="#0284c7" fill-opacity="0.45" stroke="#bae6fd" stroke-width="2.5"/>
+                                <line x1="40" y1="28" x2="130" y2="28" stroke="#7dd3fc" stroke-width="2"/>
+                                <!-- 3 lubang & pancaran -->
+                                <circle cx="130" cy="52" r="3" fill="#fde68a"/>
+                                <path d="M130,52 Q165,55 182,138" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+                                <text x="155" y="48" fill="#fde68a" font-size="9">h₁ (lemah)</text>
+
+                                <circle cx="130" cy="86" r="3" fill="#fde68a"/>
+                                <path d="M130,86 Q190,88 228,138" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                                <text x="180" y="81" fill="#fde68a" font-size="9">h₂ (sedang)</text>
+
+                                <circle cx="130" cy="118" r="3" fill="#fde68a"/>
+                                <path d="M130,118 Q225,118 282,138" fill="none" stroke="#0ea5e9" stroke-width="3.5"/>
+                                <text x="215" y="112" fill="#fde68a" font-size="9" font-weight="bold">h₃ (paling kuat)</text>
+                                <line x1="25" y1="140" x2="300" y2="140" stroke="#94a3b8" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+                        <div class="info-panel-cyan">
+                            <strong>Simbol &amp; Satuan SI Tekanan Hidrostatis:</strong>
+                            <ul>
+                                <li><strong>P_h</strong> : Tekanan hidrostatis (<strong>Pa</strong> atau N/m²)</li>
+                                <li><strong>&rho;</strong> (rho) : Massa jenis zat cair (<strong>kg/m³</strong>)</li>
+                                <li><strong>g</strong> : Percepatan gravitasi (<strong>m/s²</strong>, biasanya 10 m/s²)</li>
+                                <li><strong>h</strong> : Kedalaman dari permukaan air (<strong>m</strong>)</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#bae6fd" stroke-width="2"><path d="M6 3v12a6 6 0 0 0 12 0V3"/></svg>`,
+                title: "2. Hukum Pokok Hidrostatis & Bejana Berhubungan",
+                subtitle: "Rumus pipa U (ρ₁·h₁ = ρ₂·h₂), syarat & pengecualian, serta diagram SVG pipa U air & minyak",
+                tag: "Pipa U",
+                html: `
+                    <div class="formula-banner">
+                        &rho;₁ &middot; h₁ = &rho;₂ &middot; h₂
+                        <span class="sub-f">Tekanan pada semua titik di bidang datar yang sama dalam satu zat cair homogen adalah SAMA</span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="info-panel-dark">
+                            <div class="panel-head">Diagram SVG Pipa U (Minyak &amp; Air)</div>
+                            <svg viewBox="0 0 280 150" width="100%" height="140">
+                                <!-- Pipa U -->
+                                <path d="M70,20 L70,112 A45,30 0 0 0 210,112 L210,20" fill="none" stroke="#94a3b8" stroke-width="24" stroke-linecap="butt"/>
+                                <path d="M70,65 L70,112 A45,30 0 0 0 210,112 L210,60" fill="none" stroke="#0284c7" stroke-width="18"/>
+                                <!-- Minyak di kiri (lebih tinggi) -->
+                                <line x1="70" y1="30" x2="70" y2="85" stroke="#eab308" stroke-width="18"/>
+                                <!-- Garis batas datar -->
+                                <line x1="45" y1="85" x2="235" y2="85" stroke="#fde68a" stroke-width="1.8" stroke-dasharray="4 3"/>
+                                <text x="28" y="60" fill="#fde047" font-size="9.5" font-weight="bold">Minyak (h₁)</text>
+                                <text x="226" y="75" fill="#7dd3fc" font-size="9.5" font-weight="bold">Air (h₂)</text>
+                                <text x="140" y="138" text-anchor="middle" fill="#cbd5e1" font-size="8.5">Titik sejajar memiliki tekanan sama</text>
+                            </svg>
+                        </div>
+                        <div class="info-panel-amber">
+                            <strong>Pengecualian Bejana Berhubungan:</strong>
+                            <ul>
+                                <li>Terdapat <strong>pipa kapiler</strong> (diameter sangat kecil sehingga muncul gejala kapilaritas).</li>
+                                <li>Diisi lebih dari satu jenis zat cair yang <strong>tidak homogen / tidak bercampur</strong>.</li>
+                                <li>Zat cair sedang <strong>diguncang</strong> atau salah satu kaki ditutup rapat.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><rect x="3" y="10" width="6" height="10"/><rect x="13" y="6" width="8" height="14"/><line x1="9" y1="18" x2="13" y2="18"/></svg>`,
+                title: "3. Hukum Pascal & Sistem Hidrolik",
+                subtitle: "Bunyi Hukum Pascal, rumus F₁/A₁ = F₂/A₂, penerapan, dan diagram SVG dongkrak hidrolik",
+                tag: "Hukum Pascal",
+                html: `
+                    <div class="formula-banner">
+                        F₁ / A₁ = F₂ / A₂ &nbsp;&nbsp;atau&nbsp;&nbsp; F₁ / d₁² = F₂ / d₂²
+                        <span class="sub-f">Tekanan yang diberikan pada zat cair dalam ruang tertutup diteruskan sama besar ke segala arah</span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="info-panel-dark">
+                            <div class="panel-head">Diagram SVG Dongkrak Hidrolik</div>
+                            <svg viewBox="0 0 300 145" width="100%" height="135">
+                                <rect x="45" y="75" width="40" height="55" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                                <rect x="85" y="105" width="90" height="25" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                                <rect x="175" y="60" width="80" height="70" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                                <!-- Piston Kiri & Kanan -->
+                                <rect x="42" y="68" width="46" height="10" fill="#f59e0b"/>
+                                <rect x="172" y="50" width="86" height="12" fill="#f59e0b"/>
+                                <!-- Panah F1 & F2 -->
+                                <line x1="65" y1="22" x2="65" y2="62" stroke="#fde68a" stroke-width="3"/>
+                                <polygon points="59,56 65,65 71,56" fill="#fde68a"/>
+                                <text x="65" y="16" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="bold">F₁ kecil (A₁)</text>
+
+                                <line x1="215" y1="48" x2="215" y2="18" stroke="#86efac" stroke-width="3.5"/>
+                                <polygon points="208,24 215,14 222,24" fill="#86efac"/>
+                                <text x="215" y="42" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold">A₂ besar</text>
+                                <text x="215" y="10" text-anchor="middle" fill="#86efac" font-size="10" font-weight="bold">F₂ besar</text>
+                            </svg>
+                        </div>
+                        <div class="info-panel-teal">
+                            <strong>Contoh Penerapan Hukum Pascal:</strong>
+                            <ul>
+                                <li><strong>Dongkrak hidrolik</strong> (pengangkat mobil di tempat cuci/bengkel).</li>
+                                <li><strong>Rem hidrolik / rem cakram</strong> pada mobil dan sepeda motor.</li>
+                                <li><strong>Kempa hidrolik</strong> (alat pengepres baja/kertas).</li>
+                                <li><strong>Kursi dokter gigi</strong> dan sistem pengangkat ekskavator.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#99f6e4" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>`,
+                title: "4. Hukum Archimedes & Keadaan Benda (Terapung, Melayang, Tenggelam)",
+                subtitle: "Gaya apung F_A = w_udara - w_cair = ρ_c·g·V_celup & diagram SVG 3 keadaan benda",
+                tag: "Archimedes",
+                html: `
+                    <div class="formula-banner">
+                        F_A = w_udara &minus; w_cair = &rho;_c &middot; g &middot; V_celup
+                        <span class="sub-f">Gaya ke atas (gaya apung) yang dialami benda sama dengan berat zat cair yang dipindahkannya</span>
+                    </div>
+                    <div class="info-panel-dark" style="margin-bottom:0.85rem;">
+                        <div class="panel-head">Diagram SVG 3 Posisi Benda di Dalam Zat Cair</div>
+                        <svg viewBox="0 0 580 128" width="100%" height="122">
+                            <!-- Terapung -->
+                            <rect x="25" y="25" width="150" height="80" fill="#0284c7" fill-opacity="0.45" stroke="#bae6fd" stroke-width="2"/>
+                            <rect x="75" y="10" width="50" height="32" rx="4" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+                            <text x="100" y="121" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="bold">Terapung (&rho;_b &lt; &rho;_c)</text>
+
+                            <!-- Melayang -->
+                            <rect x="215" y="25" width="150" height="80" fill="#0284c7" fill-opacity="0.45" stroke="#bae6fd" stroke-width="2"/>
+                            <rect x="265" y="49" width="50" height="32" rx="4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+                            <text x="290" y="121" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="bold">Melayang (&rho;_b = &rho;_c)</text>
+
+                            <!-- Tenggelam -->
+                            <rect x="405" y="25" width="150" height="80" fill="#0284c7" fill-opacity="0.45" stroke="#bae6fd" stroke-width="2"/>
+                            <rect x="455" y="72" width="50" height="32" rx="4" fill="#f97316" stroke="#fed7aa" stroke-width="2"/>
+                            <text x="480" y="121" text-anchor="middle" fill="#fca5a5" font-size="10.5" font-weight="bold">Tenggelam (&rho;_b &gt; &rho;_c)</text>
+                        </svg>
+                    </div>
+                    <div class="info-panel-cyan">
+                        <strong>Penerapan Hukum Archimedes:</strong> Kapal laut (berongga agar massa jenis rata-rata kecil), kapal selam (tangki pemberat), jembatan ponton, galangan kapal, dan hidrometer (pengukur massa jenis cairan).
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>`,
+                title: "5. Rangkuman Rumus & Strategi Menjawab Soal Tekanan Zat Cair",
+                subtitle: "Tabel konversi satuan penting & tips menghindari jebakan kedalaman h",
+                tag: "Rangkuman",
+                html: `
+                    <div class="table-wrap" style="margin-bottom:0.85rem;">
+                        <table class="sci-table">
+                            <thead>
+                                <tr><th>Konversi Satuan</th><th>Aturan Konversi</th><th>Contoh</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>cm &rarr; m</strong></td><td>Bagi <strong>100</strong></td><td>40 cm = 0,4 m</td></tr>
+                                <tr><td><strong>g/cm³ &rarr; kg/m³</strong></td><td>Kali <strong>1.000</strong></td><td>0,8 g/cm³ = 800 kg/m³</td></tr>
+                                <tr><td><strong>cm² &rarr; m²</strong></td><td>Bagi <strong>10.000</strong></td><td>50 cm² = 0,005 m²</td></tr>
+                                <tr><td><strong>Liter (dm³) &rarr; m³</strong></td><td>Bagi <strong>1.000</strong></td><td>20 L = 0,02 m³</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-panel-amber">
+                        <strong>⚠️ Jebakan Umum Soal:</strong> Kedalaman <strong>h</strong> pada rumus <span class="mono">P_h = &rho;&middot;g&middot;h</span> selalu diukur dari <strong>PERMUKAAN zat cair ke posisi benda</strong>, <em>bukan</em> dari dasar wadah! Jika tinggi air 80 cm dan ikan berada 20 cm dari dasar, maka <strong>h = 80 &minus; 20 = 60 cm = 0,6 m</strong>.
+                    </div>
+                `
+            }
+        ];
+
+        function renderAccordion() {
+            document.getElementById('accordion-container').innerHTML = accordionTopics.map((item, idx) => `
+                <div class="acc-item ${idx === 0 ? 'open' : ''}" id="acc-item-${idx}">
+                    <button class="acc-header" onclick="toggleAccItem(${idx})">
+                        <div class="acc-title-wrap">
+                            <span class="acc-svg-box">${item.svgIcon}</span>
+                            <div>
+                                <h3 style="margin-bottom:0.1rem;">${item.title}</h3>
+                                <span style="font-size:0.81rem; color:var(--slate-500);">${item.subtitle}</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.65rem;">
+                            <span class="acc-tag">${item.tag}</span>
+                            <span id="acc-arrow-${idx}" style="font-weight:800; color:var(--cyan-700);">${idx === 0 ? '▲' : '▼'}</span>
+                        </div>
+                    </button>
+                    <div class="acc-body">${item.html}</div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccItem(idx) {
+            const item = document.getElementById(`acc-item-${idx}`);
+            const arrow = document.getElementById(`acc-arrow-${idx}`);
+            item.classList.toggle('open');
+            arrow.textContent = item.classList.contains('open') ? '▲' : '▼';
+        }
+
+        let allAccOpen = false;
+        function toggleAllAcc() {
+            allAccOpen = !allAccOpen;
+            document.getElementById('btn-toggle-all-acc').textContent = allAccOpen ? 'Tutup Semua Kartu Materi' : 'Buka Semua Kartu Materi';
+            accordionTopics.forEach((_, idx) => {
+                document.getElementById(`acc-item-${idx}`).classList.toggle('open', allAccOpen);
+                document.getElementById(`acc-arrow-${idx}`).textContent = allAccOpen ? '▲' : '▼';
+            });
+        }
+
+        /* =========================================================================
+           3. TAB 2 - SIMULATOR 1: MODE A (HIDROSTATIS) & MODE B (PASCAL)
+           ========================================================================= */
+        function switchLabMode(mode) {
+            document.getElementById('mode-btn-a').classList.toggle('active', mode === 'A');
+            document.getElementById('mode-btn-b').classList.toggle('active', mode === 'B');
+            document.getElementById('lab-mode-a').style.display = mode === 'A' ? 'grid' : 'none';
+            document.getElementById('lab-mode-b').style.display = mode === 'B' ? 'grid' : 'none';
+        }
+
+        function updateHydroLab() {
+            const sel = document.getElementById('sel-fluid');
+            const rho = Number(sel.value);
+            const fluidColor = sel.options[sel.selectedIndex].dataset.color;
+            const fluidName = sel.options[sel.selectedIndex].dataset.name;
+            const h = Number(document.getElementById('rng-h').value);
+            const g = 10;
+            const P0 = 101000;
+            const Ph = rho * g * h;
+            const Ptot = P0 + Ph;
+
+            document.getElementById('lbl-h').textContent = `${h.toFixed(1).replace('.', ',')} m`;
+            document.getElementById('ro-rho').textContent = `${rho.toLocaleString('id-ID')} kg/m³`;
+            document.getElementById('ro-ph').innerHTML = `${Math.round(Ph).toLocaleString('id-ID')} Pa <span style="font-size:0.88rem; color:var(--slate-500);">(${(Ph / 1000).toFixed(1).replace('.', ',')} kPa)</span>`;
+            document.getElementById('ro-ptotal').textContent = `P_total = P_0 + P_h = ${Math.round(Ptot).toLocaleString('id-ID')} Pa (${(Ptot / 1000).toFixed(1).replace('.', ',')} kPa)`;
+
+            const sensorY = Math.round(52 + (h / 5.0) * 165);
+            const jetLen = Math.round(25 + (h / 5.0) * 115);
+
+            document.getElementById('hydro-svg').innerHTML = `
+                <!-- Tangki Air -->
+                <rect x="75" y="38" width="175" height="202" rx="4" fill="${fluidColor}" fill-opacity="0.58" stroke="#bae6fd" stroke-width="3"/>
+                <line x1="75" y1="45" x2="250" y2="45" stroke="#e0f2fe" stroke-width="2"/>
+                <text x="162" y="28" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="bold">${fluidName} (&rho; = ${rho} kg/m³)</text>
+
+                <!-- Sensor / Manometer Bawah Air -->
+                <line x1="155" y1="45" x2="155" y2="${sensorY}" stroke="#fde68a" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle cx="155" cy="${sensorY}" r="11" fill="#0f172a" stroke="#fde68a" stroke-width="2.5"/>
+                <text x="155" y="${sensorY + 4}" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="bold">P</text>
+                <text x="118" y="${Math.max(66, sensorY / 2 + 24)}" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">h = ${h.toFixed(1)} m</text>
+
+                <!-- Pancaran Air Samping pada Kedalaman h -->
+                <circle cx="250" cy="${sensorY}" r="3.5" fill="#fde68a"/>
+                <path d="M250,${sensorY} Q${250 + jetLen * 0.65},${sensorY + 4} ${250 + jetLen},240" fill="none" stroke="#7dd3fc" stroke-width="3.5"/>
+                <text x="${256 + jetLen * 0.4}" y="${Math.min(228, sensorY + 18)}" fill="#bae6fd" font-size="9" font-weight="bold">Pancaran</text>
+                <line x1="35" y1="242" x2="415" y2="242" stroke="#64748b" stroke-width="4"/>
+            `;
+        }
+
+        function updatePascalLab() {
+            const f1 = Number(document.getElementById('rng-f1').value);
+            const a1 = Number(document.getElementById('rng-a1').value);
+            const a2 = Number(document.getElementById('rng-a2').value);
+            const km = a2 / a1;
+            const f2 = f1 * km;
+            const pFluid = f1 / (a1 / 10000);
+
+            document.getElementById('lbl-f1').textContent = `${f1} N`;
+            document.getElementById('lbl-a1').textContent = `${a1} cm²`;
+            document.getElementById('lbl-a2').textContent = `${a2} cm²`;
+            document.getElementById('ro-km').textContent = `${km.toFixed(1).replace('.', ',')}×`;
+            document.getElementById('ro-pfluid').textContent = `${Math.round(pFluid).toLocaleString('id-ID')} Pa`;
+            document.getElementById('ro-f2').textContent = `${Math.round(f2).toLocaleString('id-ID')} N`;
+
+            const p1Drop = Math.min(48, Math.round((f1 / 200) * 45));
+            const p2Lift = Math.min(42, Math.round((km / 40) * 38));
+
+            document.getElementById('pascal-svg').innerHTML = `
+                <!-- Bejana Hidrolik -->
+                <rect x="65" y="${120 + p1Drop}" width="55" height="${95 - p1Drop}" fill="#0284c7" stroke="#bae6fd" stroke-width="2.5"/>
+                <rect x="120" y="180" width="135" height="35" fill="#0284c7" stroke="#bae6fd" stroke-width="2.5"/>
+                <rect x="255" y="${105 - p2Lift}" width="115" height="${110 + p2Lift}" fill="#0284c7" stroke="#bae6fd" stroke-width="2.5"/>
+
+                <!-- Piston Kiri & Kanan -->
+                <rect x="60" y="${110 + p1Drop}" width="65" height="12" rx="3" fill="#f59e0b"/>
+                <rect x="250" y="${95 - p2Lift}" width="125" height="14" rx="3" fill="#f59e0b"/>
+
+                <!-- Panah F1 (Turun) -->
+                <line x1="92" y1="${62 + p1Drop}" x2="92" y2="${104 + p1Drop}" stroke="#fde68a" stroke-width="3.5"/>
+                <polygon points="86,${98 + p1Drop} 92,${108 + p1Drop} 98,${98 + p1Drop}" fill="#fde68a"/>
+                <text x="92" y="${54 + p1Drop}" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="bold">F₁ = ${f1} N</text>
+
+                <!-- Panah F2 (Naik) -->
+                <line x1="312" y1="${92 - p2Lift}" x2="312" y2="${48 - p2Lift * 0.4}" stroke="#86efac" stroke-width="4"/>
+                <polygon points="305,${54 - p2Lift * 0.4} 312,${42 - p2Lift * 0.4} 319,${54 - p2Lift * 0.4}" fill="#86efac"/>
+                <text x="312" y="${36 - p2Lift * 0.4}" text-anchor="middle" fill="#86efac" font-size="12" font-weight="bold">F₂ = ${Math.round(f2).toLocaleString('id-ID')} N</text>
+
+                <text x="220" y="246" text-anchor="middle" fill="#cbd5e1" font-size="10.5">A₁ = ${a1} cm² &nbsp;&bull;&nbsp; A₂ = ${a2} cm² &nbsp;&bull;&nbsp; KM = ${km.toFixed(1)}×</text>
+            `;
+        }
+
+        /* =========================================================================
+           4. TAB 2 - SIMULATOR 2: KLASIFIKASI 8 KASUS
+           ========================================================================= */
+        const clsGameData = [
+            { text: "Kapal selam mengatur isi tangki pemberat agar dapat menyelam atau mengapung.", ans: "Archimedes", exp: "Mengatur massa jenis total kapal selam agar lebih besar/kecil dari air laut." },
+            { text: "Rem cakram mobil mampu menghentikan laju ban hanya dengan injakan kaki ringan.", ans: "Pascal", exp: "Minyak rem dalam selang tertutup meneruskan tekanan sama besar ke kampas rem." },
+            { text: "Dinding bendungan dibuat semakin tebal di bagian dasar.", ans: "Hidrostatis", exp: "Semakin dalam posisi air, tekanan hidrostatis semakin besar." },
+            { text: "Pipa U digunakan untuk mengukur massa jenis oli dengan bantuan air.", ans: "Hidrostatis", exp: "Menggunakan Hukum Pokok Hidrostatis (ρ₁·h₁ = ρ₂·h₂)." },
+            { text: "Kapal laut raksasa berbahan baja tetap dapat terapung di samudra.", ans: "Archimedes", exp: "Lambung berongga memperbesar volume air yang dipindahkan sehingga F_A besar." },
+            { text: "Telinga penyelam terasa sakit saat menyelam terlalu dalam.", ans: "Hidrostatis", exp: "Tekanan hidrostatis air menekan gendang telinga semakin kuat seiring kedalaman." },
+            { text: "Dongkrak hidrolik di tempat cuci mobil mengangkat mobil berat dengan gaya kecil.", ans: "Pascal", exp: "Meneruskan tekanan melalui oli hidrolik dari penampang kecil ke besar." },
+            { text: "Hidrometer digunakan untuk mengukur massa jenis air aki kendaraan.", ans: "Archimedes", exp: "Ketinggian bagian hidrometer yang tercelup bergantung pada massa jenis cairan." }
+        ];
+        let clsChoices = new Array(8).fill(null);
+
+        function renderClsGame() {
+            let right = 0, done = 0;
+            const opts = ["Hidrostatis", "Pascal", "Archimedes"];
+            document.getElementById('cls-game-grid').innerHTML = clsGameData.map((c, i) => {
+                const picked = clsChoices[i];
+                const isDone = picked !== null;
+                const isOk = picked === c.ans;
+                if (isDone) done++;
+                if (isOk) right++;
+                return `
+                    <div class="case-card ${isDone ? (isOk ? 'ok' : 'bad') : ''}">
+                        <strong style="font-size:0.86rem; color:var(--slate-900);">${i + 1}. ${c.text}</strong>
+                        <div class="cls-btn-row">
+                            ${opts.map(opt => {
+                                let cls = 'cls-btn';
+                                if (isDone) {
+                                    if (opt === c.ans) cls += ' picked-ok';
+                                    else if (opt === picked) cls += ' picked-bad';
+                                }
+                                return `<button class="${cls}" onclick="pickCls(${i}, '${opt}')" ${isDone ? 'disabled' : ''}>${opt}</button>`;
+                            }).join('')}
+                        </div>
+                        ${isDone ? `<p style="font-size:0.78rem; font-weight:600; color:${isOk ? '#064e3b' : '#991b1b'}; background:rgba(255,255,255,0.85); padding:0.4rem 0.6rem; border-radius:8px;">${isOk ? '✅ Tepat!' : `❌ Kunci: ${c.ans}.`} ${c.exp}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cls-score-lbl').textContent = `${right} / 8 benar`;
+            document.getElementById('cls-done-lbl').textContent = `(Terjawab: ${done} dari 8)`;
+        }
+
+        function pickCls(i, val) { clsChoices[i] = val; renderClsGame(); }
+        function resetClsGame() { clsChoices = new Array(8).fill(null); renderClsGame(); }
+
+        /* =========================================================================
+           5. TAB 3 - 5 CONTOH SOAL & PEMBAHASAN (HOTS)
+           ========================================================================= */
+        const examplesData = [
+            {
+                num: 1,
+                topic: "Tekanan Hidrostatis Ikan dalam Akuarium",
+                q: "Sebuah akuarium diisi air (ρ = 1.000 kg/m³) hingga ketinggian 80 cm. Jika seekor ikan berenang pada posisi 20 cm di atas dasar akuarium dan g = 10 m/s², hitunglah tekanan hidrostatis yang dialami ikan tersebut!",
+                diketahui: "ρ = 1.000 kg/m³, tinggi air = 80 cm, posisi ikan dari dasar = 20 cm, g = 10 m/s².",
+                ditanya: "Tekanan hidrostatis ikan (P_h).",
+                rumus: "h = tinggi air − posisi dari dasar; P_h = ρ · g · h.",
+                langkah: "• h = 80 cm − 20 cm = 60 cm = 0,6 m\n• P_h = 1.000 × 10 × 0,6 = 6.000 Pa.",
+                akhir: "6.000 Pa (6 kPa)"
+            },
+            {
+                num: 2,
+                topic: "Pipa U Dua Cairan (Minyak & Air)",
+                q: "Sebuah pipa U mula-mula diisi air (ρ_air = 1.000 kg/m³). Kemudian pada kaki kiri dituangkan minyak sehingga tinggi kolom minyak di atas bidang batas adalah 20 cm. Jika selisih tinggi air di kaki kanan terhadap bidang batas adalah 16 cm, berapakah massa jenis minyak?",
+                diketahui: "ρ_2 (air) = 1.000 kg/m³, h_1 (minyak) = 20 cm, h_2 (air) = 16 cm.",
+                ditanya: "Massa jenis minyak (ρ_1).",
+                rumus: "ρ_1 · h_1 = ρ_2 · h_2.",
+                langkah: "• ρ_1 × 20 = 1.000 × 16\n• ρ_1 = 16.000 / 20 = 800 kg/m³.",
+                akhir: "800 kg/m³ (0,8 g/cm³)"
+            },
+            {
+                num: 3,
+                topic: "Dongkrak Hidrolik Mengangkat Mobil",
+                q: "Sebuah dongkrak hidrolik memiliki luas penampang kecil A₁ = 20 cm² dan luas penampang besar A₂ = 400 cm². Jika gaya tekan pada penampang kecil sebesar 150 N, berapakah berat mobil maksimal yang dapat diangkat?",
+                diketahui: "A₁ = 20 cm², A₂ = 400 cm², F₁ = 150 N.",
+                ditanya: "Gaya angkat maksimal (F₂).",
+                rumus: "F₁ / A₁ = F₂ / A₂ → F₂ = F₁ × (A₂ / A₁).",
+                langkah: "• F₂ = 150 × (400 / 20)\n• F₂ = 150 × 20 = 3.000 N.",
+                akhir: "3.000 N"
+            },
+            {
+                num: 4,
+                topic: "Gaya Apung & Berat Benda di Dalam Air",
+                q: "Sebuah batu memiliki berat 50 N saat ditimbang di udara. Ketika seluruh bagian batu dicelupkan ke dalam air, beratnya terbaca 35 N. Hitunglah besar gaya apung (F_A) dan volume batu tersebut jika ρ_air = 1.000 kg/m³ dan g = 10 m/s²!",
+                diketahui: "w_udara = 50 N, w_air = 35 N, ρ_air = 1.000 kg/m³, g = 10 m/s².",
+                ditanya: "Gaya apung (F_A) dan volume batu (V).",
+                rumus: "F_A = w_udara − w_air dan F_A = ρ_air · g · V.",
+                langkah: "• F_A = 50 − 35 = 15 N\n• 15 = 1.000 × 10 × V → V = 15 / 10.000 = 0,0015 m³ (1,5 liter).",
+                akhir: "F_A = 15 N dan V = 0,0015 m³ (1,5 L)"
+            },
+            {
+                num: 5,
+                topic: "Analisis Volume Tercelup Benda Terapung",
+                q: "Sebuah balok kayu dengan volume total 0,2 m³ dan massa jenis 700 kg/m³ terapung di atas air (ρ_air = 1.000 kg/m³). Berapakah volume bagian balok kayu yang tercelup di dalam air?",
+                diketahui: "V_b = 0,2 m³, ρ_b = 700 kg/m³, ρ_c = 1.000 kg/m³.",
+                ditanya: "Volume tercelup (V_celup).",
+                rumus: "Syarat terapung: ρ_b · V_b = ρ_c · V_celup.",
+                langkah: "• 700 × 0,2 = 1.000 × V_celup\n• 140 = 1.000 × V_celup → V_celup = 0,14 m³ (70% tercelup).",
+                akhir: "0,14 m³ (70% bagian balok)"
+            }
+        ];
+
+        function renderExamples() {
+            document.getElementById('examples-container').innerHTML = examplesData.map((ex, idx) => `
+                <div class="ex-card">
+                    <div class="ex-head">
+                        <span class="ex-num">Contoh Soal HOTS #${ex.num}</span>
+                        <span class="ex-topic">${ex.topic}</span>
+                    </div>
+                    <p class="ex-q-text">${ex.q}</p>
+                    <button class="btn-sol" id="btn-sol-${idx}" onclick="toggleExample(${idx})">👁️ Tampilkan Pembahasan</button>
+                    <div class="ex-sol-box" id="sol-box-${idx}">
+                        <div class="sol-step"><span class="sol-lbl">Diketahui:</span> ${ex.diketahui}</div>
+                        <div class="sol-step"><span class="sol-lbl">Ditanya:</span> ${ex.ditanya}</div>
+                        <div class="sol-step"><span class="sol-lbl">Rumus / Konsep:</span> ${ex.rumus}</div>
+                        <div class="sol-step"><span class="sol-lbl">Langkah Penyelesaian:</span>\n${ex.langkah}</div>
+                        <div class="sol-step"><span class="sol-lbl">Kesimpulan Jawaban:</span><br><span class="final-ans-pill">${ex.akhir}</span></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleExample(idx) {
+            const box = document.getElementById(`sol-box-${idx}`);
+            const btn = document.getElementById(`btn-sol-${idx}`);
+            box.classList.toggle('open');
+            btn.textContent = box.classList.contains('open') ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+        }
+
+        let allExOpen = false;
+        function toggleAllExamples() {
+            allExOpen = !allExOpen;
+            document.getElementById('btn-toggle-all-ex').textContent = allExOpen ? 'Tutup Semua Pembahasan' : 'Buka Semua Pembahasan';
+            examplesData.forEach((_, idx) => {
+                document.getElementById(`sol-box-${idx}`).classList.toggle('open', allExOpen);
+                document.getElementById(`btn-sol-${idx}`).textContent = allExOpen ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+            });
+        }
+
+        /* =========================================================================
+           6. TAB 4 - LATIHAN SOAL EVALUASI (15 BUTIR PILIHAN GANDA)
+           ========================================================================= */
+        const originalQuizData = [
+            { id: 1, q: "Faktor-faktor yang memengaruhi besar tekanan hidrostatis adalah...", opts: ["Massa jenis zat cair, percepatan gravitasi, dan kedalaman", "Luas alas wadah dan volume air saja", "Bentuk wadah dan warna cairan", "Suhu udara luar saja"], ans: 0, exp: "P_h = ρ · g · h, bergantung pada massa jenis (ρ), gravitasi (g), dan kedalaman (h)." },
+            {
+                id: 2,
+                q: "Perhatikan gambar tabung berlubang di samping! Lubang manakah yang memancarkan air PALING JAUH?",
+                svg: `<svg viewBox="0 0 240 105" width="220" height="96">
+                        <rect x="40" y="10" width="60" height="85" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                        <circle cx="100" cy="30" r="3.5" fill="#fde68a"/><text x="115" y="34" fill="#fde68a" font-size="10" font-weight="bold">Lubang 1</text>
+                        <circle cx="100" cy="56" r="3.5" fill="#fde68a"/><text x="115" y="60" fill="#fde68a" font-size="10" font-weight="bold">Lubang 2</text>
+                        <circle cx="100" cy="80" r="3.5" fill="#fde68a"/><text x="115" y="84" fill="#fde68a" font-size="10" font-weight="bold">Lubang 3</text>
+                      </svg>`,
+                opts: ["Lubang 1", "Lubang 2", "Lubang 3", "Semuanya sama jauh"],
+                ans: 2,
+                exp: "Lubang 3 paling dalam sehingga tekanan hidrostatisnya paling besar."
+            },
+            { id: 3, q: "Sebuah kolam diisi air (ρ = 1.000 kg/m³) dan g = 10 m/s². Tekanan hidrostatis pada kedalaman 1,5 m adalah...", opts: ["1.500 Pa", "15.000 Pa", "150.000 Pa", "150 Pa"], ans: 1, exp: "P_h = 1.000 × 10 × 1,5 = 15.000 Pa." },
+            { id: 4, q: "Seekor ikan berada pada kedalaman 30 cm di bawah permukaan air akuarium (ρ = 1.000 kg/m³, g = 10 m/s²). Besar tekanan hidrostatis yang dialami ikan adalah...", opts: ["300 Pa", "3.000 Pa", "30.000 Pa", "3.000 kPa"], ans: 1, exp: "h = 30 cm = 0,3 m → P_h = 1.000 × 10 × 0,3 = 3.000 Pa." },
+            { id: 5, q: "Tinggi air dalam wadah adalah 100 cm. Jika seekor ikan berenang 25 cm di atas dasar wadah, maka kedalaman h yang digunakan dalam rumus adalah...", opts: ["25 cm", "75 cm", "100 cm", "125 cm"], ans: 1, exp: "h diukur dari permukaan air: 100 − 25 = 75 cm." },
+            { id: 6, q: "Pada pipa U terdapat air (ρ = 1.000 kg/m³) dan minyak. Jika tinggi minyak 10 cm dan tinggi air di atas bidang batas 8 cm, maka massa jenis minyak adalah...", opts: ["600 kg/m³", "800 kg/m³", "1.000 kg/m³", "1.250 kg/m³"], ans: 1, exp: "ρ_1 · 10 = 1.000 · 8 → ρ_1 = 800 kg/m³." },
+            { id: 7, q: "Alat berikut ini yang bekerja berdasarkan prinsip HUKUM PASCAL adalah...", opts: ["Hidrometer", "Kapal selam", "Dongkrak hidrolik", "Jembatan ponton"], ans: 2, exp: "Dongkrak hidrolik dan rem hidrolik bekerja berdasarkan Hukum Pascal." },
+            { id: 8, q: "Sebuah dongkrak hidrolik memiliki A₁ = 10 cm² dan A₂ = 100 cm². Jika gaya pada penampang kecil 40 N, maka gaya angkat pada penampang besar adalah...", opts: ["40 N", "400 N", "4.000 N", "4 N"], ans: 1, exp: "F₂ = 40 × (100 / 10) = 400 N." },
+            { id: 9, q: "Hukum Archimedes menyatakan bahwa gaya ke atas yang dialami benda di dalam zat cair sama dengan...", opts: ["Massa benda di udara", "Berat zat cair yang dipindahkan oleh benda", "Volume seluruh wadah", "Tekanan udara luar"], ans: 1, exp: "F_A = berat zat cair yang dipindahkan oleh benda tersebut." },
+            { id: 10, q: "Suatu benda akan MELAYANG di dalam zat cair apabila...", opts: ["ρ_benda < ρ_cair", "ρ_benda = ρ_cair", "ρ_benda > ρ_cair", "V_benda = 0"], ans: 1, exp: "Benda melayang saat massa jenis benda sama dengan massa jenis zat cair." },
+            { id: 11, q: "Berat sebuah benda di udara 60 N, sedangkan saat seluruhnya dicelupkan ke dalam air beratnya menjadi 42 N. Besar gaya apung yang dialami benda adalah...", opts: ["18 N", "42 N", "60 N", "102 N"], ans: 0, exp: "F_A = w_udara − w_air = 60 − 42 = 18 N." },
+            { id: 12, q: "Kapal laut berbahan baja dapat terapung di laut karena...", opts: ["Baja memiliki massa jenis lebih kecil dari air", "Bagian dalam kapal dibuat berongga sehingga massa jenis rata-rata kapal lebih kecil dari air laut", "Air laut tidak memiliki tekanan", "Gaya gravitasi tidak bekerja pada kapal"], ans: 1, exp: "Rongga udara memperbesar volume yang dipindahkan sehingga gaya apung sangat besar." },
+            { id: 13, q: "Sebuah balok kayu bermassa jenis 600 kg/m³ terapung di air (ρ = 1.000 kg/m³). Persentase volume balok yang tercelup di dalam air adalah...", opts: ["40%", "60%", "80%", "100%"], ans: 1, exp: "V_celup / V_b = ρ_b / ρ_c = 600 / 1.000 = 0,6 = 60%." },
+            { id: 14, q: "Hasil konversi massa jenis 0,9 g/cm³ ke dalam satuan SI (kg/m³) adalah...", opts: ["9 kg/m³", "90 kg/m³", "900 kg/m³", "9.000 kg/m³"], ans: 2, exp: "0,9 g/cm³ × 1.000 = 900 kg/m³." },
+            { id: 15, q: "Dinding bendungan dibuat semakin tebal ke arah dasar bertujuan untuk...", opts: ["Menahan tekanan hidrostatis air yang semakin besar di bagian bawah", "Menghemat bahan bangunan", "Memperindah pemandangan", "Mengurangi gaya apung air"], ans: 0, exp: "Tekanan hidrostatis berbanding lurus dengan kedalaman h." }
+        ];
+
+        let quizData = JSON.parse(JSON.stringify(originalQuizData));
+        let userChoices = new Array(15).fill(null);
+        let quizGraded = false;
+
+        function shuffleQuiz() {
+            const cloned = JSON.parse(JSON.stringify(originalQuizData));
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+            quizData = cloned;
+            resetQuiz(true);
+        }
+
+        function renderJumpBar() {
+            const dots = quizData.map((q, idx) => {
+                let cls = 'q-dot';
+                if (!quizGraded) { if (userChoices[idx] !== null) cls += ' answered'; }
+                else { cls += userChoices[idx] === q.ans ? ' ok' : ' bad'; }
+                return `<button class="${cls}" onclick="jumpToQ(${idx})">${idx + 1}</button>`;
+            }).join('');
+            document.getElementById('q-jump-bar').innerHTML = `
+                <div class="q-dots-wrap"><span style="font-size:0.78rem; font-weight:700; color:#475569; margin-right:0.25rem;">Nomor:</span>${dots}</div>
+                <button class="btn-shuffle" onclick="shuffleQuiz()">🔀 Acak Urutan Soal</button>
+            `;
+        }
+
+        function jumpToQ(idx) {
+            const el = document.getElementById(`quiz-item-${idx}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderQuiz() {
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('quiz-list-container').innerHTML = quizData.map((item, qIdx) => {
+                const chosen = userChoices[qIdx];
+                return `
+                    <div class="quiz-card" id="quiz-item-${qIdx}">
+                        <div class="quiz-top">
+                            <div class="quiz-num-label"><span>${qIdx + 1}</span> Soal Nomor ${qIdx + 1}</div>
+                            ${chosen !== null && !quizGraded ? '<span style="font-size:0.74rem; font-weight:700; color:#059669;">✓ Terpilih</span>' : ''}
+                        </div>
+                        <p class="quiz-q">${item.q}</p>
+                        ${item.svg ? `<div class="quiz-svg-wrap">${item.svg}</div>` : ''}
+                        <div class="opts-col">
+                            ${item.opts.map((optStr, oIdx) => {
+                                let cls = 'opt-btn', badge = '';
+                                if (!quizGraded) { if (chosen === oIdx) cls += ' selected'; }
+                                else {
+                                    if (oIdx === item.ans) { cls += ' correct'; badge = '✅ Kunci'; }
+                                    else if (chosen === oIdx) { cls += ' wrong'; badge = '❌ Salah'; }
+                                }
+                                return `<button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx})" ${quizGraded ? 'disabled' : ''}>
+                                    <span class="opt-left"><span class="opt-letter">${letters[oIdx]}</span><span>${optStr}</span></span>
+                                    ${badge ? `<span style="font-size:0.78rem; font-weight:800;">${badge}</span>` : ''}
+                                </button>`;
+                            }).join('')}
+                        </div>
+                        ${quizGraded ? `<div class="quiz-exp ${chosen === item.ans ? 'is-ok' : ''}">
+                            <strong>${chosen === item.ans ? '🎉 Benar!' : (chosen === null ? `⚠️ Kosong • Kunci: ${letters[item.ans]}` : `💡 Kunci: ${letters[item.ans]} • Pembahasan:`)}</strong> ${item.exp}
+                        </div>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('quiz-progress-lbl').textContent = `${userChoices.filter(x => x !== null).length} / 15`;
+            renderJumpBar();
+        }
+
+        function pickOption(qIdx, oIdx) { if (!quizGraded) { userChoices[qIdx] = oIdx; renderQuiz(); } }
+
+        function gradeQuiz() {
+            quizGraded = true;
+            let right = 0, blank = 0;
+            quizData.forEach((item, idx) => {
+                if (userChoices[idx] === null) blank++;
+                else if (userChoices[idx] === item.ans) right++;
+            });
+            const wrong = 15 - right - blank;
+            const score = Math.round((right / 15) * 100);
+            const nama = document.getElementById('siswa-nama').value.trim() || 'Siswa Kelas IX';
+            const kelas = document.getElementById('siswa-kelas').value || '-';
+            const absen = document.getElementById('siswa-absen').value.trim() || '-';
+            let pred = '🧭 Predikat: Perlu Bimbingan';
+            if (score >= 85) pred = '🏆 Predikat: Sangat Baik';
+            else if (score >= 70) pred = '🌟 Predikat: Baik';
+            else if (score >= 55) pred = '📘 Predikat: Cukup';
+
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-predikat').textContent = pred;
+            document.getElementById('result-student').textContent = `Nama: ${nama} | Kelas: ${kelas} | No. Absen: ${absen}`;
+            document.getElementById('result-stats').textContent = `✅ Benar: ${right}  •  ❌ Salah: ${wrong}  •  ⚠️ Kosong: ${blank}`;
+            document.getElementById('result-banner').classList.add('show');
+            document.getElementById('btn-submit-eval').disabled = true;
+            renderQuiz();
+            document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetQuiz(keepShuffled) {
+            if (!keepShuffled) quizData = JSON.parse(JSON.stringify(originalQuizData));
+            userChoices = new Array(15).fill(null);
+            quizGraded = false;
+            document.getElementById('result-banner').classList.remove('show');
+            document.getElementById('btn-submit-eval').disabled = false;
+            renderQuiz();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAccordion();
+            updateHydroLab();
+            updatePascalLab();
+            renderClsGame();
+            renderExamples();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
